@@ -1,0 +1,3 @@
+# No external dependencies required for base CLI execution (uses standard library)
+# Optional dependencies for testing
+pytest>=7.0.0

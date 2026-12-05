@@ -1,89 +1,60 @@
 # Hello CLI
 
-A fast, customizable, and modern Python Command Line Interface (CLI) application for printing personalized greetings, banners, and structured JSON output.
+![Python](https://img.shields.io/badge/Python-3.8%2B-111111?style=flat-square&logo=python&logoColor=white)
+![Dependencies](https://img.shields.io/badge/Runtime%20Deps-Zero-111111?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-111111?style=flat-square)
+
+A lightweight, zero-dependency Python CLI for personalized multilingual greetings, ASCII art banners, ANSI colorized output, structured JSON output, and system environment diagnostics.
+
+---
 
 ## Features
 
-- 🌍 **Multi-Language Support**: English, Spanish, French, German, Italian, Japanese, and Chinese.
-- 🎨 **Colorized Output**: ANSI styled text formatting for terminal environments.
-- 🎨 **ASCII Banner Art**: Render stylized logo banners.
-- 📄 **Structured JSON Output**: Ideal for programmatic integration and shell piping.
-- 🔄 **Repeat Greetings**: Print greetings multiple times with index prefixes.
-- ℹ️ **System Diagnostics**: Built-in system environment inspector.
-- ⚡ **Zero External Dependencies**: Powered purely by standard Python libraries.
+- **Multi-Language Support**: English, Spanish, French, German, Italian, Japanese, and Chinese.
+- **Structured JSON & Text Output**: Plain terminal text or machine-readable JSON for shell piping.
+- **ASCII Banner Art & ANSI Colors**: Stylized banner rendering with `--no-color` toggle.
+- **System Diagnostics**: Built-in `--info` environment inspector.
+- **Zero External Dependencies**: Standard library only (`argparse`, `json`, `platform`, `unittest`).
 
-## Installation
+---
 
-### Local Installation
-
-Clone the repository and install using `pip`:
+## Quick Start
 
 ```bash
 pip install -e .
-```
-
-Alternatively, run directly with Python:
-
-```bash
+# or run directly:
 python -m hello_cli
 ```
 
-## Usage Instructions
-
-### Basic Greeting
-
-```bash
-python -m hello_cli
-# Output: Hello, World!
-```
-
-### Custom Name and Language
+Examples:
 
 ```bash
 python -m hello_cli --name Developer --language spanish
-# Output: Hola, Developer!
-```
-
-### ASCII Banner with Uppercase Greeting
-
-```bash
 python -m hello_cli --banner --name Alice --uppercase
-```
-
-### JSON Output
-
-```bash
 python -m hello_cli --name Bob -f json
-```
-
-### System Info
-
-```bash
 python -m hello_cli --info
 ```
 
-## Options Summary
+---
+
+## CLI Options
 
 | Flag | Long Flag | Description | Default |
 | --- | --- | --- | --- |
 | `-n` | `--name` | Target name to greet | `World` |
-| `-l` | `--language` | Greeting language choice | `english` |
+| `-l` | `--language` | Greeting language | `english` |
 | `-u` | `--uppercase` | Convert greeting to uppercase | `False` |
-| `-r` | `--repeat` | Number of times to repeat | `1` |
+| `-r` | `--repeat` | Repeat count | `1` |
 | `-f` | `--format` | Output format (`text` or `json`) | `text` |
-| | `--banner` | Display ASCII art logo | `False` |
-| | `--no-color` | Disable ANSI color codes | `False` |
+| | `--banner` | Display ASCII art banner | `False` |
+| | `--no-color` | Disable ANSI colors | `False` |
 | `-v` | `--verbose` | Enable debug logging | `False` |
 | | `--info` | Show system diagnostics | `False` |
 
-## Running Tests
+---
 
-Run the built-in test suite using standard Python `unittest`:
+## Testing
 
 ```bash
 python -m unittest discover tests
 ```
-
-## License
-
-MIT License
